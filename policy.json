@@ -1,0 +1,132 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "passport-card",
+  "hosts": [
+    "app.joinhans.io",
+    "docs.joinhans.io",
+    "github.com",
+    "hans-society.github.io",
+    "joinhans.io",
+    "nodejs.org",
+    "registry.npmjs.org",
+    "www.joinhans.io",
+    "www.w3.org"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/css.test.mjs": {
+      "tests": 10,
+      "sha256": "f96f6d6e20e22a1ba13b9fb756f9891f15505406e2b72c6982fd4f98a8975897"
+    },
+    "tests/public/intent.test.mjs": {
+      "tests": 10,
+      "sha256": "0a5da40f9f53430238516d8cd2e2baf7bb02eaa03df3a573146b475be33dc677"
+    },
+    "tests/public/mount.test.mjs": {
+      "tests": 19,
+      "sha256": "7578d164756288213e18aa5c0e0dd9409f49bc632c1bfc088dcaff04fd2899ce"
+    },
+    "tests/public/place.test.mjs": {
+      "tests": 10,
+      "sha256": "1c12718467e30c2b4d5bef45c92065959dd028be4a10eb8c782d4663f2a6db08"
+    },
+    "tests/public/words.test.mjs": {
+      "tests": 13,
+      "sha256": "d915b3f7605784b8647bcf1a67c1f0143633150b87d3613c7c20586fa348677f"
+    }
+  },
+  "tasks": {
+    "PC-1": {
+      "kind": "build",
+      "paths": [
+        "site/passport/words.js",
+        "tests/unit/words.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/words.test.mjs"
+      ]
+    },
+    "PC-2": {
+      "kind": "build",
+      "paths": [
+        "site/passport/place.js",
+        "site/passport/intent.js",
+        "tests/unit/place.test.mjs",
+        "tests/unit/intent.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/place.test.mjs",
+        "tests/public/intent.test.mjs"
+      ]
+    },
+    "PC-3": {
+      "kind": "build",
+      "paths": [
+        "site/passport/card.css",
+        "tests/unit/css.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/css.test.mjs"
+      ]
+    },
+    "PC-4": {
+      "kind": "build",
+      "paths": [
+        "site/passport/mount.js",
+        "tests/unit/mount.test.mjs"
+      ],
+      "packages": [],
+      "dependsOn": [
+        "PC-1",
+        "PC-2",
+        "PC-3"
+      ],
+      "tests": [
+        "tests/public/mount.test.mjs"
+      ]
+    },
+    "PC-A1": {
+      "kind": "attack",
+      "target": "PC-1"
+    },
+    "PC-A2": {
+      "kind": "attack",
+      "target": "PC-2"
+    },
+    "PC-A3": {
+      "kind": "attack",
+      "target": "PC-3"
+    },
+    "PC-A4": {
+      "kind": "attack",
+      "target": "PC-4"
+    },
+    "PC-V1": {
+      "kind": "verify"
+    }
+  }
+}
