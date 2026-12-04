@@ -1,0 +1,20 @@
+{
+  "key": "PC-4",
+  "kind": "build",
+  "title": "Put it on a page",
+  "ubai": 40500,
+  "hours": 4,
+  "dependsOn": [
+    "PC-1",
+    "PC-2",
+    "PC-3"
+  ],
+  "paths": [
+    "site/passport/mount.js",
+    "tests/unit/mount.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/mount.test.mjs"
+  ]
+}

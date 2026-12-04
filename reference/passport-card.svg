@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 620" role="img" aria-labelledby="title desc">
+  <title id="title">Passport card: the target</title>
+  <desc id="desc">The card HANS asks for, drawn at 16 pixels to the em, 264 units wide, with its measures in em on the
+    right: head with the HANS mark and the Full profile button, square portrait, name, Hansian line, two chips,
+    two badges with tier pips and a more chip, and the place for the page's own button.</desc>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0C1A3D"/>
+      <stop offset="1" stop-color="#071027"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#EAF3FF" stop-opacity="0.1"/>
+      <stop offset="0.62" stop-color="#EAF3FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#1F4FB8"/>
+      <stop offset="1" stop-color="#071027"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0" stop-color="#62A0FF" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#62A0FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="frame">
+      <rect x="12" y="54" width="240" height="240" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <rect width="560" height="620" fill="#02050D"/>
+  <text x="24" y="30" font-family="Space Grotesk, system-ui, sans-serif" font-size="10" font-weight="600"
+    letter-spacing="1.6" fill="#94C3FF">PASSPORT CARD</text>
+  <text x="24" y="46" font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#9CC4FF">Drawn at
+    16px to the em. Measures in em, beside it.</text>
+
+  <g transform="translate(24 64)">
+    <!-- the card: dark glass, a hairline of light, a soft blue glow, 1.375em corners -->
+    <rect x="10" y="18" width="244" height="484" rx="22" fill="#62A0FF" opacity="0.22" filter="url(#glow)"/>
+    <rect width="264" height="504" rx="22" fill="url(#glass)"/>
+    <rect width="264" height="504" rx="22" fill="url(#sheen)"/>
+    <rect x="0.5" y="0.5" width="263" height="503" rx="21.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.26"/>
+    <path d="M24 0.5h216" stroke="#EAF3FF" stroke-opacity="0.45"/>
+
+    <!-- head: the HANS mark, the words, the Full profile button -->
+    <g transform="translate(12 16)">
+      <rect width="24" height="24" rx="5.5" fill="#0C1A3D" stroke="#94C3FF" stroke-opacity="0.4" stroke-width="0.5"/>
+      <g fill="#F6FAFF">
+        <rect x="6.8" y="6.7" width="2.5" height="10.6" rx="0.6"/>
+        <rect x="14.7" y="6.7" width="2.5" height="10.6" rx="0.6"/>
+        <path fill-rule="evenodd" d="M12 8.5 15.2 12 12 15.5 8.8 12Zm0 2.3-1.1 1.2 1.1 1.2 1.1-1.2Z"/>
+      </g>
+    </g>
+    <text x="44" y="32" font-family="Space Grotesk, system-ui, sans-serif" font-size="9" font-weight="600"
+      letter-spacing="1.44" fill="#9CC4FF">HANS SOCIETY</text>
+    <circle cx="236" cy="28" r="22" fill="none" stroke="#62A0FF" stroke-opacity="0.8" stroke-dasharray="3 3"/>
+    <circle cx="236" cy="28" r="16" fill="#0C1A3D" stroke="#CFE3FF" stroke-opacity="0.3"/>
+    <g transform="translate(228 20) scale(0.6667)" fill="none" stroke="#EAF3FF" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 4h6v6M20 4l-6 6"/>
+      <path d="M10 20H4v-6M4 20l6-6"/>
+    </g>
+
+    <!-- portrait: square, rounded corners; here a stand-in for a Hansian's picture -->
+    <g clip-path="url(#frame)">
+      <rect x="12" y="54" width="240" height="240" fill="url(#sky)"/>
+      <rect x="12" y="54" width="240" height="240" fill="url(#halo)"/>
+      <circle cx="132" cy="150" r="40" fill="#0C1A3D"/>
+      <path d="M52 294c0-50 36-84 80-84s80 34 80 84z" fill="#0C1A3D"/>
+    </g>
+    <rect x="12.5" y="54.5" width="239" height="239" rx="13.5" fill="none" stroke="#CFE3FF" stroke-opacity="0.22"/>
+
+    <!-- name and Hansian line -->
+    <text x="12" y="325" font-family="Unbounded, sans-serif" font-size="18" font-weight="600" letter-spacing="-0.4"
+      fill="#F6FAFF">@username</text>
+    <text x="12" y="345" font-family="Space Grotesk, system-ui, sans-serif" font-size="12"
+      fill="#9CC4FF">Hansian #0001</text>
+
+    <!-- the facts: two glass chips side by side, each an icon and its words -->
+    <g font-family="Space Grotesk, system-ui, sans-serif" font-size="11" font-weight="600" fill="#EAF3FF">
+      <rect x="12" y="356" width="80" height="32" rx="16" fill="#1F4FB8" fill-opacity="0.22" stroke="#CFE3FF"
+        stroke-opacity="0.22"/>
+      <circle cx="30" cy="372" r="10" fill="#0C1A3D" stroke="#94C3FF" stroke-opacity="0.6"/>
+      <path d="M26 377.5l4-3 4 3M26 373.5l4-3 4 3M26 369.5l4-3 4 3" fill="none" stroke="#EAF3FF" stroke-width="1.3"
+        stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="46" y="376">Level 3</text>
+      <rect x="100" y="356" width="152" height="32" rx="16" fill="#1F4FB8" fill-opacity="0.22" stroke="#CFE3FF"
+        stroke-opacity="0.22"/>
+      <circle cx="118" cy="372" r="10" fill="#0C1A3D" stroke="#94C3FF" stroke-opacity="0.6"/>
+      <path d="M112 377.5h12M113.5 377.5l4.5-10 4.5 10M118 377.5l-1.8-3.6h3.6z" fill="none" stroke="#EAF3FF"
+        stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="134" y="376">Temp Resident</text>
+    </g>
+
+    <!-- badges at 1.75em, the tier as pips under each, then the more chip -->
+    <circle cx="26" cy="414" r="14" fill="#0C1A3D" stroke="#94C3FF"/>
+    <g fill="none" stroke="#EAF3FF" stroke-width="1.4" stroke-linecap="round">
+      <circle cx="26" cy="414" r="4"/>
+      <path d="M26 406.5v3M26 418.5v3M18.5 414h3M30.5 414h3"/>
+    </g>
+    <circle cx="60" cy="414" r="14" fill="#0C1A3D" stroke="#94C3FF"/>
+    <path d="M60 406.5l2 4.2 4.6 0.6-3.4 3.2 0.8 4.6-4-2.2-4 2.2 0.8-4.6-3.4-3.2 4.6-0.6z" fill="none"
+      stroke="#EAF3FF" stroke-width="1.4" stroke-linejoin="round"/>
+    <g fill="#94C3FF">
+      <circle cx="21" cy="435" r="1.6"/>
+      <circle cx="26" cy="435" r="1.6"/>
+      <circle cx="31" cy="435" r="1.6"/>
+      <circle cx="60" cy="435" r="1.6"/>
+    </g>
+    <rect x="80" y="400" width="34" height="28" rx="14" fill="#0C1A3D" stroke="#CFE3FF" stroke-opacity="0.26"/>
+    <text x="97" y="418" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="11"
+      font-weight="600" fill="#CFE3FF">+3</text>
+
+    <!-- the place the card leaves for the page's own button -->
+    <rect x="12.5" y="448.5" width="239" height="43" rx="21.5" fill="none" stroke="#94C3FF" stroke-opacity="0.7"
+      stroke-dasharray="4 4"/>
+    <text x="132" y="474" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="10.5"
+      fill="#94C3FF">a place for the page's button</text>
+
+    <!-- measures -->
+    <g fill="none" stroke="#62A0FF" stroke-opacity="0.7">
+      <path d="M278 12h8M282 12v32M278 44h8"/>
+      <path d="M278 54h8M282 54v240M278 294h8"/>
+      <path d="M278 306h8M282 306v22M278 328h8"/>
+      <path d="M278 334h8M282 334v14M278 348h8"/>
+      <path d="M278 356h8M282 356v32M278 388h8"/>
+      <path d="M278 400h8M282 400v38M278 438h8"/>
+      <path d="M278 448h8M282 448v44M278 492h8"/>
+      <path d="M0 516v8M0 520h264M264 516v8"/>
+      <path d="M258 28h16" stroke-dasharray="2 2"/>
+    </g>
+    <g font-family="Space Grotesk, system-ui, sans-serif" font-size="11" fill="#CFE3FF">
+      <text x="292" y="25">head 2em, mark 1.5em</text>
+      <text x="292" y="40" fill="#94C3FF">Full profile 2em, its target 2.75em</text>
+      <text x="292" y="170">portrait 15em square</text>
+      <text x="292" y="185" fill="#94C3FF">corners 0.875em</text>
+      <text x="292" y="321">@name 1.125em, display font</text>
+      <text x="292" y="345">Hansian line 0.75em</text>
+      <text x="292" y="376">chips 2em high, side by side</text>
+      <text x="292" y="416">badges 1.75em, pips under</text>
+      <text x="292" y="431" fill="#94C3FF">+N for the rest</text>
+      <text x="292" y="469">place for the page's button</text>
+      <text x="292" y="484" fill="#94C3FF">2.75em high</text>
+      <text x="292" y="504" fill="#94C3FF">card corners 1.375em, padding 0.75em</text>
+      <text x="132" y="540" text-anchor="middle">16.5em: 264px at 16px to the em</text>
+    </g>
+  </g>
+</svg>

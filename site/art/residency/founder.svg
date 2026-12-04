@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Founder">
+<title>Founder (stand-in)</title>
+<circle cx="24" cy="24" r="21" fill="#0C1A3D" stroke="#94C3FF" stroke-width="2" stroke-dasharray="4 3"/>
+<g fill="none" stroke="#EAF3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="18.5" cy="24" r="5"/><path d="M23.5 24H35M31 24v4M35 24v4"/>
+</g>
+</svg>

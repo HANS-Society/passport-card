@@ -1,0 +1,16 @@
+{
+  "key": "PC-3",
+  "kind": "build",
+  "title": "The look and the motion",
+  "ubai": 54000,
+  "hours": 4,
+  "dependsOn": [],
+  "paths": [
+    "site/passport/card.css",
+    "tests/unit/css.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/css.test.mjs"
+  ]
+}

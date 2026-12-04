@@ -1,0 +1,16 @@
+{
+  "key": "PC-1",
+  "kind": "build",
+  "title": "The card's words and markup",
+  "ubai": 40500,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "site/passport/words.js",
+    "tests/unit/words.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/words.test.mjs"
+  ]
+}

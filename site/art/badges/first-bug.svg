@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="First bug">
+<title>First bug (stand-in)</title>
+<circle cx="24" cy="24" r="21" fill="#0C1A3D" stroke="#94C3FF" stroke-width="2" stroke-dasharray="4 3"/>
+<g fill="none" stroke="#EAF3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="24" cy="26" rx="6" ry="8"/><path d="M18 23l-4-2M30 23l4-2M18 28h-4M30 28h4M19 32l-3 3M29 32l3 3M22 18l-2-3M26 18l2-3"/>
+</g>
+</svg>

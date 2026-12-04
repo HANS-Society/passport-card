@@ -1,0 +1,19 @@
+{
+  "key": "PC-2",
+  "kind": "build",
+  "title": "Where it sits and when it shows",
+  "ubai": 40500,
+  "hours": 3,
+  "dependsOn": [],
+  "paths": [
+    "site/passport/place.js",
+    "site/passport/intent.js",
+    "tests/unit/place.test.mjs",
+    "tests/unit/intent.test.mjs"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/place.test.mjs",
+    "tests/public/intent.test.mjs"
+  ]
+}

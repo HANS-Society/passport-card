@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Bug hunter">
+<title>Bug hunter (stand-in)</title>
+<circle cx="24" cy="24" r="21" fill="#0C1A3D" stroke="#94C3FF" stroke-width="2" stroke-dasharray="4 3"/>
+<g fill="none" stroke="#EAF3FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="24" cy="24" r="7"/><path d="M24 12v6M24 30v6M12 24h6M30 24h6"/>
+</g>
+</svg>
