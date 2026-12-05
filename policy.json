@@ -127,6 +127,22 @@
     },
     "PC-V1": {
       "kind": "verify"
+    },
+    "PC-F1": {
+      "kind": "fix",
+      "target": "PC-4",
+      "finding": "PC-A4-1",
+      "paths": [
+        "site/passport/mount.js",
+        "tests/unit/mount.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {
+        "tests/attack/PC-4/PC-A4-1.test.mjs": {
+          "tests": null,
+          "sha256": "49d7484c5f8e63c73418fa1e45cf14cbcdd12ea35e5843c52c1443702ffe0d7f"
+        }
+      }
     }
   }
 }
