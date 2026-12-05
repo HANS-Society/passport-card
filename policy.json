@@ -143,6 +143,17 @@
           "sha256": "49d7484c5f8e63c73418fa1e45cf14cbcdd12ea35e5843c52c1443702ffe0d7f"
         }
       }
+    },
+    "PC-F2": {
+      "kind": "fix",
+      "target": "PC-4",
+      "finding": "PC-A4-2",
+      "paths": [
+        "site/passport/mount.js",
+        "tests/unit/mount.test.mjs"
+      ],
+      "packages": [],
+      "attackTests": {}
     }
   }
 }
