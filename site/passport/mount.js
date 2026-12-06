@@ -194,8 +194,12 @@ export function mountPassports(options, env) {
   listen(root, 'keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') fromTrigger(e, 'press');
   });
-  listen(doc, 'keydown', e => {
+  // N5e: end touch suppression as the keydown starts, in the capture phase, so focus that the page moves while
+  // handling the key (arrow-key lists) already counts as keyboard focus.
+  listen(doc, 'keydown', () => {
     touchFocus = false;
+  }, true);
+  listen(doc, 'keydown', e => {
     if (e.key === 'Escape') feed('escape');
   });
   listen(win, 'scroll', () => feed('scroll'), true);
