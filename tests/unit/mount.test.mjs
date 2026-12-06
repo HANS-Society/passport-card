@@ -183,3 +183,31 @@ test('a member removed before the hover deadline is skipped and the next hover s
   assert.equal(document.body.querySelector('.ppc').getAttribute('data-name'), 'mira');
   handle.destroy();
 });
+
+test('after a tap, focus moved by a key handler shows its member even if the keydown never reaches document', () => {
+  for (const stops of [false, true]) {
+    const { document, window, stage } = makeStage();
+    const root = document.body.appendChild(document.createElement('main'));
+    const buttons = addList(document, root, chat);
+    const [first, next] = [buttons.get('ada'), buttons.get('mira')];
+    // An arrow-key list moves focus while it handles the key, before the keydown can bubble to document.
+    first.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown') return;
+      if (stops) event.stopPropagation();
+      stage.focus(next);
+    });
+    const handle = mountPassports({ root, member: lookup, open() {} }, { document, window });
+    try {
+      stage.tap(first);
+      assert.equal(stage.writes.length, 0, 'the tap itself shows no card');
+      stage.key(first, 'ArrowDown');
+      const pop = document.body.querySelector('.ppc-pop');
+      assert.ok(pop && !pop.hidden, 'keyboard focus on mira shows her card');
+      assert.equal(pop.querySelector('.ppc').getAttribute('data-name'), 'mira');
+      assert.equal(next.getAttribute('aria-describedby'), pop.getAttribute('id'));
+      assert.equal(first.hasAttribute('aria-describedby'), false);
+    } finally {
+      handle.destroy();
+    }
+  }
+});
