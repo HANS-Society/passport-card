@@ -112,6 +112,17 @@ export function mountPassports(options, env) {
     });
   }
 
+  // The card's arrival animation scales and shifts the wrapper, so a box read while it runs is smaller than the card
+  // that settles (N6.3, P4). Measure with the animation off, then restore it: the arrival starts from its first frame.
+  function settledBox() {
+    const before = popup.style.getPropertyValue('animation');
+    popup.style.setProperty('animation', 'none');
+    const box = popup.getBoundingClientRect();
+    if (before) popup.style.setProperty('animation', before);
+    else popup.style.removeProperty('animation');
+    return box;
+  }
+
   function display(id) {
     if (id === null) {
       if (popup) popup.hidden = true;
@@ -138,7 +149,7 @@ export function mountPassports(options, env) {
       }
       popup.hidden = false;
       const placement = placeCard({
-        trigger: anchor.element.getBoundingClientRect(), card: popup.getBoundingClientRect(),
+        trigger: anchor.element.getBoundingClientRect(), card: settledBox(),
         view: { width: win.innerWidth, height: win.innerHeight },
       });
       popup.style.setProperty('left', placement.left + 'px');

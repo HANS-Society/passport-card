@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { board, chat, members } from '../../site/data/members.js';
 import { mountPassports } from '../../site/passport/mount.js';
+import { placeCard } from '../../site/passport/place.js';
 import { makeStage } from '../public/fake-dom.mjs';
 
 const lookup = name => members.find(member => member.name === name) ?? null;
@@ -209,5 +210,48 @@ test('after a tap, focus moved by a key handler shows its member even if the key
     } finally {
       handle.destroy();
     }
+  }
+});
+
+test('the card is placed by the size it settles at, not the size its arrival animation starts from', () => {
+  const view = { width: 320, height: 720 };
+  const cardSize = { width: 296, height: 504 };
+  const { document, window, stage } = makeStage({ view, cardSize });
+  // Like a browser, measure a card that is still arriving (translateY(.4em) scale(.97)) smaller and lower.
+  const proto = Object.getPrototypeOf(document.createElement('div'));
+  const measure = proto.getBoundingClientRect;
+  const animatedReads = [];
+  proto.getBoundingClientRect = function () {
+    const box = measure.call(this);
+    if (!this.classList.contains('ppc-pop') || this.style.getPropertyValue('animation') === 'none') return box;
+    animatedReads.push(box);
+    const width = box.width * 0.97, height = box.height * 0.97;
+    const left = box.left + (box.width - width) / 2, top = box.top + 6.4;
+    return { left, top, width, height, x: left, y: top, right: left + width, bottom: top + height };
+  };
+  try {
+    const root = document.body.appendChild(document.createElement('main'));
+    const buttons = addList(document, root, board);
+    const trigger = buttons.get('ada');
+    const triggerBox = { left: 16, top: 181, width: 288, height: 24 };
+    stage.box(trigger, triggerBox);
+    const handle = mountPassports({ root, member: lookup, open() {} }, { document, window });
+    try {
+      stage.focus(trigger);
+      const pop = document.body.querySelector('.ppc-pop');
+      assert.ok(pop && !pop.hidden);
+      assert.equal(animatedReads.length, 0, 'the card was measured mid-arrival');
+      assert.equal(pop.style.getPropertyValue('animation'), '', 'the arrival animation is left to the style sheet');
+      const settled = placeCard({ trigger: triggerBox, card: cardSize, view });
+      const shrunk = placeCard({ trigger: triggerBox, card: { width: 296 * 0.97, height: 504 * 0.97 }, view });
+      assert.notDeepEqual(settled, shrunk, 'this layout must tell the two sizes apart');
+      assert.equal(pop.getAttribute('data-side'), settled.side);
+      assert.equal(pop.style.getPropertyValue('left'), settled.left + 'px');
+      assert.equal(pop.style.getPropertyValue('top'), settled.top + 'px');
+    } finally {
+      handle.destroy();
+    }
+  } finally {
+    proto.getBoundingClientRect = measure;
   }
 });
